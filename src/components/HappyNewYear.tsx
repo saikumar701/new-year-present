@@ -1,4 +1,11 @@
-import { Music, Camera, Flower2, Gift, HeartHandshake } from 'lucide-react';
+import {
+  Music,
+  Camera,
+  Flower2,
+  Gift,
+  HeartHandshake,
+  MailIcon
+} from 'lucide-react';
 
 interface HappyNewYearProps {
   onNavigate: (
@@ -8,12 +15,14 @@ interface HappyNewYearProps {
       | 'bouquet'
       | 'wish'
       | 'promise'
+      | 'feedback'
   ) => void;
 }
 
 function HappyNewYear({ onNavigate }: HappyNewYearProps) {
   return (
     <div className="newyear-container">
+      {/* Fireworks */}
       <div className="fireworks-celebration">
         <div className="celebration-firework"></div>
         <div className="celebration-firework"></div>
@@ -21,6 +30,7 @@ function HappyNewYear({ onNavigate }: HappyNewYearProps) {
         <div className="celebration-firework"></div>
       </div>
 
+      {/* Floating emojis */}
       <div className="floating-gifts">
         <div className="gift-icon">🎁</div>
         <div className="gift-icon">🎉</div>
@@ -65,12 +75,19 @@ function HappyNewYear({ onNavigate }: HappyNewYearProps) {
             <span className="icon-label">My Wish</span>
           </div>
 
-          {/* 🌸 NEW PROMISE CARD */}
           <div className="icon-card" onClick={() => onNavigate('promise')}>
             <div className="icon-wrapper">
               <HeartHandshake className="nav-icon" />
             </div>
             <span className="icon-label">My Promise</span>
+          </div>
+
+          {/* 💌 FEEDBACK / Q&A CARD */}
+          <div className="icon-card" onClick={() => onNavigate('feedback')}>
+            <div className="icon-wrapper">
+              <MailIcon className="nav-icon" />
+            </div>
+            <span className="icon-label">Your Words</span>
           </div>
         </div>
       </div>

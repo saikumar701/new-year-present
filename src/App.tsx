@@ -8,6 +8,8 @@ import GalleryPage from './components/GalleryPage';
 import BouquetPage from './components/BouquetPage';
 import WishPage from './components/WishPage';
 import PromisePage from './components/PromisePage';
+import QAFeedbackPage from './components/QAFeedbackPage';
+
 
 type Page =
   | 'countdown'
@@ -18,9 +20,10 @@ type Page =
   | 'gallery'
   | 'bouquet'
   | 'wish'
-  | 'promise'; // ✅ ADDED
+  | 'promise'
+  | 'feedback'; // ✅ ADDED
 
-const TEST_MODE = true; // 🔥 turn OFF before deployment
+const TEST_MODE = false; // 🔥 turn OFF before deployment
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>('countdown');
@@ -67,6 +70,9 @@ function App() {
 
       case 'promise': // ✅ ADDED
         return <PromisePage onBack={() => navigateTo('newyear')} />;
+      
+        case 'feedback':
+         return <QAFeedbackPage onBack={() => navigateTo('newyear')} />;
 
       default:
         return null;
